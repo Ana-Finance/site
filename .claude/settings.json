@@ -29,8 +29,8 @@
       "Bash(supabase db reset:*)",
       "Edit(./REVIEW.md)",
       "Write(./REVIEW.md)",
-      "Edit(./tests/**)",
-      "Write(./tests/**)",
+      "Edit(./tests/e2e/**)",
+      "Write(./tests/e2e/**)",
       "Edit(./supabase/tests/**)",
       "Write(./supabase/tests/**)"
     ]

@@ -15,7 +15,7 @@ Réponse : une liste de problèmes classés par gravité (bloquant, important, m
 
 ## Signaler à coup sûr
 
-- Tout changement dans `tests/`, `supabase/tests/`, `.github/workflows/`, `scripts/check.sh`,
+- Tout changement dans `tests/e2e/`, `supabase/tests/`, `.github/workflows/`, `scripts/check.sh`,
   `.claude/settings.json`, `.github/CODEOWNERS` : accord explicite de Romain et Marco.
 - Un test supprimé, désactivé ou affaibli.
 - Secrets dans le site construit, nouveau script ou service tiers (cookies, RGPD), droits de

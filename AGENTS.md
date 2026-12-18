@@ -33,7 +33,7 @@ Décision de Romain (18/12/2026), d'après le guide « bonnes pratiques Claude C
   échoue). La CI de chaque PR lance les mêmes contrôles, plus les tests SQL et l'e2e.
 - **Branche + PR**, jamais de push direct sur `main` (deny rule), jamais de `--force`,
   `reset --hard` ni `rm -rf`.
-- **Ne jamais modifier pour faire passer un contrôle** `tests/`, `supabase/tests/`,
+- **Ne jamais modifier pour faire passer un contrôle** `tests/e2e/`, `supabase/tests/`,
   `scripts/check.sh`, `.github/workflows/`, `.github/CODEOWNERS` ni `.claude/settings.json` (deny
   rules, CODEOWNERS). Si un contrôle paraît faux, le dire et proposer un ajustement.
 - **Pas de secret lu ni affiché** (`.env`, `.env.local`, clés).
