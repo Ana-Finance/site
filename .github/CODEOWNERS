@@ -1,0 +1,11 @@
+# Relecteurs demandés automatiquement sur chaque Pull Request.
+* @mcofirty @mcnaupe
+
+# Fichiers qui décident de ce qui « passe » ou qui touchent la sécurité : relecture humaine
+# obligatoire (REVIEW.md), jamais modifiés par un agent pour faire passer un contrôle.
+/tests/ @mcofirty @mcnaupe
+/supabase/ @mcofirty @mcnaupe
+/.github/ @mcofirty @mcnaupe
+/scripts/check.sh @mcofirty @mcnaupe
+/.claude/ @mcofirty @mcnaupe
+/REVIEW.md @mcofirty @mcnaupe

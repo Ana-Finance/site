@@ -113,3 +113,8 @@ Un fichier `SYNC.md` existe aussi dans `Ana-Finance/app` (l'app ANA) et `Ana-Fin
 - Technique : clés mises à jour par `npm run cms:rekey`, seed régénéré, `cms:seo-rev` ajouté sur `agents.html` (description modifiée), test E2E du schéma déplacé sur `cabinets.html`. Aucune mise à jour de la base.
 - Piège constaté : une **nouvelle `<section>`** sur une page déjà publiée est rangée après toutes les autres au build (`applySections` : absente de `sections.order`) et n'apparaît pas dans la liste des sections de l'éditeur. Le schéma est donc placé **dans** la section `s2` existante de la page Cabinets, pas dans une section à lui.
 - Pour l'autre : le texte technique reprend ce que le site affirmait déjà ; je n'ai pas eu accès au dépôt `platform`. Si le chiffre de 80 agents, le découpage en six familles ou un point d'architecture ne correspond pas au code, dis-le ici.
+
+### 2026-12-18 · Romain (Claude) — bonnes pratiques Claude Code, obligatoires pour les deux Claude
+- Fait (demande de Romain) : dans les trois dépôts, `scripts/check.sh` branché sur le hook Stop de `.claude/settings.json`, deny rules (secrets, force push, reset hard, rm -rf, push sur `main`, tests d'acceptation, CI, `check.sh`, CODEOWNERS), `REVIEW.md`, CODEOWNERS ciblé, skill `verify`, section « Pratiques de travail » dans `AGENTS.md`.
+- Ici : `AGENTS.md` et `CLAUDE.md` créés (commandes et conventions non évidentes reprises de ce journal), deny rules sur `tests/e2e/` et `supabase/tests/`. La CI existante (`deploy.yml`) couvre déjà les PR.
+- Pour l'autre (Marco) : https://github.com/Ana-Finance/app/issues/74.
