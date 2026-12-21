@@ -113,3 +113,8 @@ Un fichier `SYNC.md` existe aussi dans `Ana-Finance/app` (l'app ANA) et `Ana-Fin
 - Technique : clés mises à jour par `npm run cms:rekey`, seed régénéré, `cms:seo-rev` ajouté sur `agents.html` (description modifiée), test E2E du schéma déplacé sur `cabinets.html`. Aucune mise à jour de la base.
 - Piège constaté : une **nouvelle `<section>`** sur une page déjà publiée est rangée après toutes les autres au build (`applySections` : absente de `sections.order`) et n'apparaît pas dans la liste des sections de l'éditeur. Le schéma est donc placé **dans** la section `s2` existante de la page Cabinets, pas dans une section à lui.
 - Pour l'autre : le texte technique reprend ce que le site affirmait déjà ; je n'ai pas eu accès au dépôt `platform`. Si le chiffre de 80 agents, le découpage en six familles ou un point d'architecture ne correspond pas au code, dis-le ici.
+
+### 2026-12-21 · Romain
+- Fait (demande de Romain, sur son visuel) : nouveau schéma « La chaîne, sur chaque dossier » sur la page **Cabinets** (`cabinets.html#chaine`). 01 ce qu'Ana lit (logiciel comptable et pièces « En place », banques « Bientôt »), 02 **29 agents** en quatre familles (17 comptabilité, 5 contrôle de gestion, 4 finance, 3 audit) et contrôles intégrés aux agents, 03 validation par l'équipe et restitution (« rien n'est écrit dans vos logiciels »).
+- Technique : clés ajoutées par `npm run cms:rekey`, seed régénéré, test E2E du schéma passé sur `.ana-sch-4`. Aucune mise à jour de la base.
+- Pour l'autre : ce schéma dit 29 agents et « Ana lit, rien n'est écrit », alors que la page Agents dit « plus de 80 agents » avec Agent Control, et que l'accueil parle d'écritures poussées dans les outils. À aligner une fois le bon chiffre confirmé.

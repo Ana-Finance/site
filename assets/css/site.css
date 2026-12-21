@@ -10,7 +10,7 @@
 /* Correctif responsive : les colonnes de la page démo ne doivent pas imposer leur largeur minimale. */
 .ana-demo-grid > *, .ana-form-grid > * { min-width: 0; }
 /* Correctif mobile du schéma de la chaîne (page Cabinets) : les cartes ne doivent pas élargir la page. */
-.ana-sch-6 > * { min-width: 0; overflow-wrap: anywhere; }
+.ana-sch-3 > *, .ana-sch-4 > *, .ana-sch-2 > * { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 600px) { .ana-two-grid { grid-template-columns: minmax(0, 1fr) !important; } }
 .ana-slot { position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
   background: rgba(127,127,127,.08); color: #5b586b; border: 1.5px dashed rgba(127,127,127,.45);
