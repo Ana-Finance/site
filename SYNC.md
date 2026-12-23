@@ -132,3 +132,9 @@ Un fichier `SYNC.md` existe aussi dans `Ana-Finance/app` (l'app ANA) et `Ana-Fin
 - Toutes les pages : les blocs des sections (sauf le premier écran) apparaissent au défilement. Cabinets : les chiffres 17, 5, 4, 3 du schéma comptent jusqu'à leur valeur, et un contour lumineux fait le tour de la bande « Contrôles à chaque traitement ».
 - Garde-fous : rien ne s'anime avec « réduire les animations » ni dans l'aperçu de l'administration (iframe) ; l'animation s'arrête quand la file sort de l'écran. La maquette est `aria-hidden` : le CMS l'ignore, aucune clé ajoutée.
 - Vérifié : 39 tests, e2e complets, lint, typecheck, build, check (63 fichiers), aucune erreur JavaScript, aucun débordement à 390 et 1440 px.
+
+### 2026-12-23 · Romain (3)
+- Fait (Romain, capture de l'application à l'appui) : la maquette animée de l'accueil reprend maintenant **l'interface réelle**, écran « Agents IA ». Menu latéral identique (Mon travail ; Dossiers et clôtures : Clôtures, Portefeuille, Dépôt client ; Automatisations : Bibliothèque, Agents IA ; Pilotage : Cockpit DAF), barre du haut (fil d'Ariane, recherche ⌘K), titre et sous-titre de la page, carte « Lancer un agent » (Contrôle FEC et Audit data, « Sans IA », champ « Point d'attention », bouton Lancer), puis « Propositions à valider ».
+- Animation : le bouton Lancer d'un agent passe « En cours », son anomalie arrive dans la file, puis une proposition est validée (ou une anomalie traitée) et sort. Données et cabinet (« Cabinet Lefort ») fictifs.
+- Technique : titre de la fenêtre « Ana Finance · Agents IA » (1 clé renommée), seed régénéré ; anciennes règles `.ana-vq-menu`, `-outils`, `-filtre` retirées.
+- Pour l'autre : l'application dit « Rien n'est écrit dans votre comptabilité **sans validation** », le site (d'après le schéma Cabinets) dit « Rien n'est écrit dans vos logiciels : Ana lit ». Les deux ne disent pas la même chose : à trancher.

@@ -208,35 +208,50 @@
     <div style="border-radius:24px;overflow:hidden;box-shadow:0 26px 60px -36px rgba(20,10,60,0.28);">
       <div class="ana-scene">
         <div class="ana-scene-fenetre">
-          <div class="ana-scene-barre"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span data-cms="index.s2.span-1" data-cms-type="text">File de validation</span></div>
+          <div class="ana-scene-barre"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span data-cms="index.s2.span-2" data-cms-type="text">Ana Finance · Agents IA</span></div>
           <div class="ana-scene-corps">
             <div class="ana-scene-gabarit ana-vq" aria-hidden="true">
-              <!-- Maquette animée de la file de validation (données fictives), animée par assets/js/ana-motion.js.
+              <!-- Maquette animée de l'application (écran « Agents IA », données fictives), animée par assets/js/ana-motion.js.
                    Sans JavaScript ou avec « réduire les animations », elle reste figée telle quelle. -->
-              <div class="ana-vq-menu">
-                <p>Agents en service</p>
-                <span class="ana-vq-fam ana-t-indigo"><i></i>Comptabilité<em>17</em></span>
-                <span class="ana-vq-fam ana-t-violet"><i></i>Contrôle de gestion<em>5</em></span>
-                <span class="ana-vq-fam ana-t-magenta"><i></i>Finance<em>4</em></span>
-                <span class="ana-vq-fam ana-t-corail"><i></i>Audit<em>3</em></span>
-                <p>Contrôles</p>
-                <span class="ana-vq-ctrl">Écritures testées</span>
-                <span class="ana-vq-ctrl">Chiffres revérifiés</span>
-                <span class="ana-vq-ctrl">Journal complet</span>
+              <div class="ana-app-nav">
+                <span class="ana-app-marque"><img src="assets/img/ana-logo-icon.png" alt=""><span>Ana <b>finance</b></span></span>
+                <span class="ana-app-org"><i>CL</i><span><b>Cabinet Lefort</b><small>Cabinet · SAS</small></span></span>
+                <span class="ana-app-lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Mon travail</span>
+                <p>Dossiers et clôtures</p>
+                <span class="ana-app-lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Clôtures</span>
+                <span class="ana-app-lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Portefeuille</span>
+                <span class="ana-app-lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg>Dépôt client</span>
+                <p>Automatisations</p>
+                <span class="ana-app-lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Bibliothèque</span>
+                <span class="ana-app-lien is-actif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Agents IA</span>
+                <p>Pilotage</p>
+                <span class="ana-app-lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Cockpit DAF</span>
               </div>
-              <div class="ana-vq-file">
-                <div class="ana-vq-outils"><span class="is-actif">À décider <em class="ana-vq-compte">5</em></span><span>Faites et signalées</span><span>Journal</span><span class="ana-vq-filtre">Tous les dossiers</span></div>
-                <div class="ana-vq-lignes">
-                <div class="ana-vq-ligne" data-niveau="propose"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Lettrage&nbsp;: facture F-2412 et virement reçu</b><small>Agent lettrage · Durand Paysages</small></span><span class="ana-vq-montant">1&nbsp;240,00&nbsp;€</span><span class="ana-vq-niv">Propose</span></div>
-                <div class="ana-vq-ligne" data-niveau="previent"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Relance d'une facture échue depuis 45 jours</b><small>Agent retards clients · Opale Conseil</small></span><span class="ana-vq-montant">4&nbsp;980,00&nbsp;€</span><span class="ana-vq-niv">Fait et prévient</span></div>
-                <div class="ana-vq-ligne" data-niveau="propose"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Charge constatée d'avance&nbsp;: assurance annuelle</b><small>Agent cut-off · Boulangerie Lemaire</small></span><span class="ana-vq-montant">3&nbsp;600,00&nbsp;€</span><span class="ana-vq-niv">Propose</span></div>
-                <div class="ana-vq-ligne" data-niveau="alerte"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Doublon de paiement fournisseur repéré</b><small>Agent fraude · Atelier Nord</small></span><span class="ana-vq-montant">2&nbsp;150,00&nbsp;€</span><span class="ana-vq-niv">Anomalie</span></div>
-                <div class="ana-vq-ligne" data-niveau="seul"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Imputation en fournitures (6064)</b><small>Agent contrôle des écritures · Ravel &amp; Fils</small></span><span class="ana-vq-montant">86,90&nbsp;€</span><span class="ana-vq-niv">Fait seul</span></div>
-                <div class="ana-vq-ligne" data-niveau="propose"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Taux de TVA à 20&nbsp;% sur une prestation à 10&nbsp;%</b><small>Agent TVA · Maison Garnier</small></span><span class="ana-vq-montant">185,40&nbsp;€</span><span class="ana-vq-niv">Propose</span></div>
-                <div class="ana-vq-ligne" data-niveau="seul"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Lettrage&nbsp;: avoir AV-118 et facture F-2377</b><small>Agent lettrage · Durand Paysages</small></span><span class="ana-vq-montant">312,00&nbsp;€</span><span class="ana-vq-niv">Fait seul</span></div>
-                <div class="ana-vq-ligne" data-niveau="previent"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Écart budgétaire sur les achats de matières</b><small>Agent marges et coûts · Atelier Nord</small></span><span class="ana-vq-montant">12&nbsp;400,00&nbsp;€</span><span class="ana-vq-niv">Fait et prévient</span></div>
-                <div class="ana-vq-ligne" data-niveau="propose"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Provision pour congés payés de décembre</b><small>Agent clôture · Opale Conseil</small></span><span class="ana-vq-montant">7&nbsp;215,00&nbsp;€</span><span class="ana-vq-niv">Propose</span></div>
-                <div class="ana-vq-ligne" data-niveau="seul"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Frais bancaires du mois rapprochés</b><small>Agent lettrage · Maison Garnier</small></span><span class="ana-vq-montant">38,40&nbsp;€</span><span class="ana-vq-niv">Fait seul</span></div>
+              <div class="ana-app-main">
+                <div class="ana-app-haut"><span class="ana-app-fil">Cabinet Lefort<i>›</i><b>Agents IA</b></span><span class="ana-app-recherche">Rechercher<kbd>⌘K</kbd></span></div>
+                <div class="ana-app-page">
+                  <span class="ana-app-titre">Agents IA</span>
+                  <span class="ana-app-sous">Vos agents proposent, vous décidez&nbsp;: chaque proposition cite ses lignes d'écritures et sa justification.</span>
+                  <div class="ana-app-carte ana-app-lancement">
+                    <span class="ana-app-carte-titre">Lancer un agent sur Durand Paysages<em>Replier</em></span>
+                    <div class="ana-app-agent" data-agent="0"><span class="ana-app-agent-txt"><span class="ana-app-agent-nom">Contrôle FEC<em>Sans IA</em></span><small>Vérifier que chaque écriture du fichier importé est cohérente (équilibre, montants, doublons). · dépose&nbsp;: anomalies</small><span class="ana-app-champ">ex. Regarder en priorité les comptes 401 et 467</span></span><span class="ana-app-lancer">Lancer</span></div>
+                    <div class="ana-app-agent" data-agent="1"><span class="ana-app-agent-txt"><span class="ana-app-agent-nom">Audit data<em>Sans IA</em></span><small>Tester toutes les écritures pour repérer les pièces absentes et les factures enregistrées deux fois. · dépose&nbsp;: anomalies</small><span class="ana-app-champ">ex. Regarder en priorité les comptes 401 et 467</span></span><span class="ana-app-lancer">Lancer</span></div>
+                  </div>
+                  <div class="ana-app-carte ana-app-file">
+                    <span class="ana-app-carte-titre">Propositions à valider<em class="ana-vq-compte">5</em></span>
+                    <div class="ana-vq-lignes">
+                      <div class="ana-vq-ligne" data-niveau="propose"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Lettrage&nbsp;: facture F-2412 et virement reçu</b><small>Agent lettrage · Durand Paysages</small></span><span class="ana-vq-montant">1&nbsp;240,00&nbsp;€</span><span class="ana-vq-niv">Propose</span></div>
+                      <div class="ana-vq-ligne" data-niveau="previent"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Relance d'une facture échue depuis 45 jours</b><small>Agent retards clients · Opale Conseil</small></span><span class="ana-vq-montant">4&nbsp;980,00&nbsp;€</span><span class="ana-vq-niv">Fait et prévient</span></div>
+                      <div class="ana-vq-ligne" data-niveau="propose"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Charge constatée d'avance&nbsp;: assurance annuelle</b><small>Agent cut-off · Boulangerie Lemaire</small></span><span class="ana-vq-montant">3&nbsp;600,00&nbsp;€</span><span class="ana-vq-niv">Propose</span></div>
+                      <div class="ana-vq-ligne" data-niveau="alerte"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Doublon de paiement fournisseur repéré</b><small>Agent fraude · Atelier Nord</small></span><span class="ana-vq-montant">2&nbsp;150,00&nbsp;€</span><span class="ana-vq-niv">Anomalie</span></div>
+                      <div class="ana-vq-ligne" data-niveau="seul"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Imputation en fournitures (6064)</b><small>Agent contrôle des écritures · Ravel &amp; Fils</small></span><span class="ana-vq-montant">86,90&nbsp;€</span><span class="ana-vq-niv">Fait seul</span></div>
+                      <div class="ana-vq-ligne" data-niveau="propose"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Taux de TVA à 20&nbsp;% sur une prestation à 10&nbsp;%</b><small>Agent TVA · Maison Garnier</small></span><span class="ana-vq-montant">185,40&nbsp;€</span><span class="ana-vq-niv">Propose</span></div>
+                      <div class="ana-vq-ligne" data-niveau="seul"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Lettrage&nbsp;: avoir AV-118 et facture F-2377</b><small>Agent lettrage · Durand Paysages</small></span><span class="ana-vq-montant">312,00&nbsp;€</span><span class="ana-vq-niv">Fait seul</span></div>
+                      <div class="ana-vq-ligne" data-niveau="previent"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Écart budgétaire sur les achats de matières</b><small>Agent marges et coûts · Atelier Nord</small></span><span class="ana-vq-montant">12&nbsp;400,00&nbsp;€</span><span class="ana-vq-niv">Fait et prévient</span></div>
+                      <div class="ana-vq-ligne" data-niveau="propose"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Provision pour congés payés de décembre</b><small>Agent clôture · Opale Conseil</small></span><span class="ana-vq-montant">7&nbsp;215,00&nbsp;€</span><span class="ana-vq-niv">Propose</span></div>
+                      <div class="ana-vq-ligne" data-niveau="seul"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Frais bancaires du mois rapprochés</b><small>Agent lettrage · Maison Garnier</small></span><span class="ana-vq-montant">38,40&nbsp;€</span><span class="ana-vq-niv">Fait seul</span></div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

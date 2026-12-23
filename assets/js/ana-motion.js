@@ -12,14 +12,15 @@
   var dansApercu = window.self !== window.top;
   if (reduit || dansApercu || !('IntersectionObserver' in window)) return;
 
-  /* ---------- 1. File de validation (accueil) ---------- */
+  /* ---------- 1. Maquette de l'application (accueil, écran « Agents IA ») ---------- */
+  // src : index de l'agent de la carte « Lancer un agent » qui produit la ligne (son bouton tourne pendant l'analyse).
   var ARRIVEES = [
-    { n: 'propose', agent: 'lettrage', t: 'Lettrage\u00a0: facture F-2431 et prélèvement', m: 'Agent lettrage · Maison Garnier', a: '642,50\u00a0€', l: 'Propose' },
-    { n: 'seul', agent: 'contrôle des écritures', t: 'Imputation en honoraires (6226)', m: 'Agent contrôle des écritures · Opale Conseil', a: '1\u00a0800,00\u00a0€', l: 'Fait seul' },
-    { n: 'alerte', agent: 'fraude', t: 'Coordonnées bancaires fournisseur modifiées', m: 'Agent fraude · Ravel & Fils', a: '9\u00a0320,00\u00a0€', l: 'Anomalie' },
-    { n: 'previent', agent: 'trésorerie', t: 'Point de trésorerie hebdomadaire mis à jour', m: 'Agent trésorerie · Boulangerie Lemaire', a: '48\u00a0120,00\u00a0€', l: 'Fait et prévient' },
-    { n: 'propose', agent: 'TVA', t: 'TVA déductible sur une note de frais', m: 'Agent TVA · Atelier Nord', a: '74,20\u00a0€', l: 'Propose' },
-    { n: 'propose', agent: 'révision', t: 'Écart sur le compte fournisseur 401DUR', m: 'Agent révision · Durand Paysages', a: '530,00\u00a0€', l: 'Propose' }
+    { src: 0, n: 'alerte', en: 'Contrôle FEC vérifie le fichier importé', t: 'Écriture déséquilibrée dans le journal des achats', m: 'Contrôle FEC · Durand Paysages', a: '1\u00a0250,00\u00a0€', l: 'Anomalie' },
+    { n: 'propose', en: "L'agent lettrage analyse le relevé", t: 'Lettrage\u00a0: facture F-2431 et prélèvement', m: 'Agent lettrage · Maison Garnier', a: '642,50\u00a0€', l: 'Propose' },
+    { src: 1, n: 'alerte', en: 'Audit data teste les écritures', t: 'Facture F-2388 enregistrée deux fois', m: 'Audit data · Durand Paysages', a: '2\u00a0150,00\u00a0€', l: 'Anomalie' },
+    { n: 'seul', en: "L'agent contrôle des écritures analyse", t: 'Imputation en honoraires (6226)', m: 'Agent contrôle des écritures · Opale Conseil', a: '1\u00a0800,00\u00a0€', l: 'Fait seul' },
+    { src: 1, n: 'alerte', en: 'Audit data teste les écritures', t: 'Pièce absente pour un achat de matériel', m: 'Audit data · Durand Paysages', a: '980,00\u00a0€', l: 'Anomalie' },
+    { n: 'propose', en: "L'agent TVA analyse la note de frais", t: 'TVA déductible sur une note de frais', m: 'Agent TVA · Atelier Nord', a: '74,20\u00a0€', l: 'Propose' }
   ];
 
   function el(tag, cls, txt) {
@@ -50,7 +51,9 @@
       var l = el('div', 'ana-vq-ligne is-entree is-analyse');
       l.setAttribute('data-niveau', d.n);
       var txt = el('span', 'ana-vq-txt');
-      var b = el('b', null, "L'agent " + d.agent + ' analyse');
+      var b = el('b', null, d.en);
+      var carte = d.src != null ? racine.querySelector('.ana-app-agent[data-agent="' + d.src + '"]') : null;
+      if (carte) { carte.classList.add('is-lance'); carte.querySelector('.ana-app-lancer').textContent = 'En cours'; }
       var pts = el('span', 'ana-vq-points');
       pts.appendChild(el('i')); pts.appendChild(el('i')); pts.appendChild(el('i'));
       b.appendChild(pts);
@@ -70,6 +73,7 @@
         niv.textContent = d.l;
         l.classList.remove('is-analyse');
         l.classList.add('is-revele');
+        if (carte) { carte.classList.remove('is-lance'); carte.querySelector('.ana-app-lancer').textContent = 'Lancer'; }
         majCompte();
         // Une ligne en trop sort par le bas, sans animation : elle est hors de la fenêtre.
         var toutes = lignes.querySelectorAll('.ana-vq-ligne');
@@ -78,12 +82,12 @@
     }
 
     function validation() {
-      var candidates = lignes.querySelectorAll('.ana-vq-ligne[data-niveau="propose"]:not(.is-valide):not(.is-analyse)');
+      var candidates = lignes.querySelectorAll('.ana-vq-ligne[data-niveau="propose"]:not(.is-valide):not(.is-analyse), .ana-vq-ligne[data-niveau="alerte"]:not(.is-valide):not(.is-analyse)');
       var l = candidates[candidates.length > 1 ? 1 : 0];
       if (!l) return;
       l.classList.add('is-valide');
       var niv = l.querySelector('.ana-vq-niv');
-      if (niv) niv.textContent = 'Validé';
+      if (niv) niv.textContent = l.getAttribute('data-niveau') === 'alerte' ? 'Traitée' : 'Validé';
       majCompte();
       setTimeout(function () { l.classList.add('is-sortie'); }, 1100);
       setTimeout(function () { l.remove(); }, 1700);
