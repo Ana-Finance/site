@@ -57,7 +57,7 @@
    Une teinte garde son sens d'une page à l'autre :
      étapes de la chaîne   01 indigo · 02 violet · 03 magenta · 04 corail
      publics               cabinets indigo · directions financières violet · PME magenta
-     six familles d'agents .ana-r1 … .ana-r6 : Collecte, Rapprochement, Relances, TVA, Clôture, Reporting
+     quatre familles d'agents .ana-r1 … .ana-r4 : Comptabilité, Contrôle de gestion, Finance, Audit (r5, r6 libres)
    Le magenta et le corail purs sont trop clairs pour du petit texte : utiliser leur valeur -texte.
    ———————————————————————————————————————————————————————————————————————————— */
 :root {
