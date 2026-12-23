@@ -58,6 +58,7 @@
     @media (max-width: 760px) { .ana-mobile-sticky-cta { display: block !important; } body { padding-bottom: 72px; } }
   </style>
 <script src="assets/js/ana-runtime.js"></script>
+<script src="assets/js/ana-motion.js" defer></script>
 <script src="assets/js/ana-analytics.js" defer></script>
 </head>
 <body>
@@ -209,15 +210,34 @@
         <div class="ana-scene-fenetre">
           <div class="ana-scene-barre"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span data-cms="index.s2.span-1" data-cms-type="text">File de validation</span></div>
           <div class="ana-scene-corps">
-            <div class="ana-scene-gabarit" aria-hidden="true">
-              <div class="ana-scene-menu"><span class="ana-scene-trait fort" style="width:70%;"></span><span class="ana-scene-trait" style="width:88%;"></span><span class="ana-scene-trait" style="width:62%;"></span><span class="ana-scene-trait" style="width:80%;"></span><span class="ana-scene-trait" style="width:54%;"></span></div>
-              <div>
-              <div class="ana-scene-ligne"><span class="ana-scene-case"></span><span><span class="ana-scene-trait fort" style="width:46%;"></span><span class="ana-scene-trait" style="width:70%;"></span></span><span class="ana-scene-trait"></span><span class="ana-scene-statut ana-t-indigo"></span></div>
-              <div class="ana-scene-ligne"><span class="ana-scene-case"></span><span><span class="ana-scene-trait fort" style="width:58%;"></span><span class="ana-scene-trait" style="width:52%;"></span></span><span class="ana-scene-trait"></span><span class="ana-scene-statut ana-t-violet"></span></div>
-              <div class="ana-scene-ligne"><span class="ana-scene-case"></span><span><span class="ana-scene-trait fort" style="width:40%;"></span><span class="ana-scene-trait" style="width:64%;"></span></span><span class="ana-scene-trait"></span><span class="ana-scene-statut ana-t-magenta"></span></div>
-              <div class="ana-scene-ligne"><span class="ana-scene-case"></span><span><span class="ana-scene-trait fort" style="width:52%;"></span><span class="ana-scene-trait" style="width:44%;"></span></span><span class="ana-scene-trait"></span><span class="ana-scene-statut ana-t-corail"></span></div>
-              <div class="ana-scene-ligne"><span class="ana-scene-case"></span><span><span class="ana-scene-trait fort" style="width:62%;"></span><span class="ana-scene-trait" style="width:58%;"></span></span><span class="ana-scene-trait"></span><span class="ana-scene-statut ana-t-violet"></span></div>
-              <div class="ana-scene-ligne"><span class="ana-scene-case"></span><span><span class="ana-scene-trait fort" style="width:44%;"></span><span class="ana-scene-trait" style="width:50%;"></span></span><span class="ana-scene-trait"></span><span class="ana-scene-statut ana-t-indigo"></span></div>
+            <div class="ana-scene-gabarit ana-vq" aria-hidden="true">
+              <!-- Maquette animée de la file de validation (données fictives), animée par assets/js/ana-motion.js.
+                   Sans JavaScript ou avec « réduire les animations », elle reste figée telle quelle. -->
+              <div class="ana-vq-menu">
+                <p>Agents en service</p>
+                <span class="ana-vq-fam ana-t-indigo"><i></i>Comptabilité<em>17</em></span>
+                <span class="ana-vq-fam ana-t-violet"><i></i>Contrôle de gestion<em>5</em></span>
+                <span class="ana-vq-fam ana-t-magenta"><i></i>Finance<em>4</em></span>
+                <span class="ana-vq-fam ana-t-corail"><i></i>Audit<em>3</em></span>
+                <p>Contrôles</p>
+                <span class="ana-vq-ctrl">Écritures testées</span>
+                <span class="ana-vq-ctrl">Chiffres revérifiés</span>
+                <span class="ana-vq-ctrl">Journal complet</span>
+              </div>
+              <div class="ana-vq-file">
+                <div class="ana-vq-outils"><span class="is-actif">À décider <em class="ana-vq-compte">5</em></span><span>Faites et signalées</span><span>Journal</span><span class="ana-vq-filtre">Tous les dossiers</span></div>
+                <div class="ana-vq-lignes">
+                <div class="ana-vq-ligne" data-niveau="propose"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Lettrage&nbsp;: facture F-2412 et virement reçu</b><small>Agent lettrage · Durand Paysages</small></span><span class="ana-vq-montant">1&nbsp;240,00&nbsp;€</span><span class="ana-vq-niv">Propose</span></div>
+                <div class="ana-vq-ligne" data-niveau="previent"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Relance d'une facture échue depuis 45 jours</b><small>Agent retards clients · Opale Conseil</small></span><span class="ana-vq-montant">4&nbsp;980,00&nbsp;€</span><span class="ana-vq-niv">Fait et prévient</span></div>
+                <div class="ana-vq-ligne" data-niveau="propose"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Charge constatée d'avance&nbsp;: assurance annuelle</b><small>Agent cut-off · Boulangerie Lemaire</small></span><span class="ana-vq-montant">3&nbsp;600,00&nbsp;€</span><span class="ana-vq-niv">Propose</span></div>
+                <div class="ana-vq-ligne" data-niveau="alerte"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Doublon de paiement fournisseur repéré</b><small>Agent fraude · Atelier Nord</small></span><span class="ana-vq-montant">2&nbsp;150,00&nbsp;€</span><span class="ana-vq-niv">Anomalie</span></div>
+                <div class="ana-vq-ligne" data-niveau="seul"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Imputation en fournitures (6064)</b><small>Agent contrôle des écritures · Ravel &amp; Fils</small></span><span class="ana-vq-montant">86,90&nbsp;€</span><span class="ana-vq-niv">Fait seul</span></div>
+                <div class="ana-vq-ligne" data-niveau="propose"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Taux de TVA à 20&nbsp;% sur une prestation à 10&nbsp;%</b><small>Agent TVA · Maison Garnier</small></span><span class="ana-vq-montant">185,40&nbsp;€</span><span class="ana-vq-niv">Propose</span></div>
+                <div class="ana-vq-ligne" data-niveau="seul"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Lettrage&nbsp;: avoir AV-118 et facture F-2377</b><small>Agent lettrage · Durand Paysages</small></span><span class="ana-vq-montant">312,00&nbsp;€</span><span class="ana-vq-niv">Fait seul</span></div>
+                <div class="ana-vq-ligne" data-niveau="previent"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Écart budgétaire sur les achats de matières</b><small>Agent marges et coûts · Atelier Nord</small></span><span class="ana-vq-montant">12&nbsp;400,00&nbsp;€</span><span class="ana-vq-niv">Fait et prévient</span></div>
+                <div class="ana-vq-ligne" data-niveau="propose"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Provision pour congés payés de décembre</b><small>Agent clôture · Opale Conseil</small></span><span class="ana-vq-montant">7&nbsp;215,00&nbsp;€</span><span class="ana-vq-niv">Propose</span></div>
+                <div class="ana-vq-ligne" data-niveau="seul"><span class="ana-vq-case"></span><span class="ana-vq-txt"><b>Frais bancaires du mois rapprochés</b><small>Agent lettrage · Maison Garnier</small></span><span class="ana-vq-montant">38,40&nbsp;€</span><span class="ana-vq-niv">Fait seul</span></div>
+                </div>
               </div>
             </div>
             <div class="ana-slot ana-scene-capture" data-slot="ana-hero-product-shot" role="img" aria-label="Aperçu de la file de validation d'Ana" data-cms="index.s2.slot-2" data-cms-type="slot">Capture d'écran&nbsp;: file de validation Ana (agents, actions en attente, journal)</div>
