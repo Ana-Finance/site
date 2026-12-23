@@ -107,25 +107,18 @@
 /* Résultat de l'estimateur (accueil). */
 .ana-resultat { background: linear-gradient(135deg, var(--ana-violet-pastel) 0%, var(--ana-magenta-pastel) 100%); border: 1px solid #ecd6fa; }
 
-/* Scène du visuel produit (accueil) : fond aux couleurs de la marque, fenêtre blanche, et un gabarit abstrait
-   tant qu'aucune capture n'est déposée. L'emplacement de la capture recouvre le gabarit : vide, il est transparent ;
+/* Scène du visuel produit (accueil) : fond aux couleurs de la marque, fenêtre blanche, et une maquette animée de la file de
+   validation tant qu'aucune capture n'est déposée. L'emplacement de la capture recouvre le gabarit : vide, il est transparent ;
    rempli depuis l'administration, l'image occupe toute la fenêtre. */
 .ana-scene { position: relative; display: flex; align-items: flex-end; justify-content: center; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; padding: 4.5% 7% 0; overflow: hidden;
   background: radial-gradient(60% 90% at 12% 8%, rgba(79,70,229,.55), rgba(79,70,229,0) 60%), radial-gradient(55% 80% at 92% 18%, rgba(255,107,87,.42), rgba(255,107,87,0) 62%), linear-gradient(135deg, #0a0713 0%, #2b0a4d 42%, #8b1fe0 82%, #f23fd6 100%); }
-.ana-scene-fenetre { display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; background: #fff; border-radius: 16px 16px 0 0; box-shadow: 0 30px 80px -20px rgba(10,7,19,.6); }
+.ana-scene-fenetre { container-type: inline-size; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; background: #fff; border-radius: 16px 16px 0 0; box-shadow: 0 30px 80px -20px rgba(10,7,19,.6); }
 .ana-scene-barre { display: flex; align-items: center; gap: 7px; flex: none; padding: 13px 16px; border-bottom: 1px solid #f1eff5; background: #faf9fd; font: 600 13px/1 'Inter', system-ui, sans-serif; color: #5b586b; }
 .ana-scene-barre i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ana-corail); }
 .ana-scene-barre i + i { background: #ffb224; }
 .ana-scene-barre i + i + i { background: #12b886; margin-right: 8px; }
 .ana-scene-corps { position: relative; flex: 1; min-height: 0; }
-.ana-scene-gabarit { position: absolute; inset: 0; display: grid; grid-template-columns: 190px minmax(0, 1fr); overflow: hidden; }
-.ana-scene-menu { display: flex; flex-direction: column; gap: 14px; padding: 20px 18px; border-right: 1px solid #f1eff5; }
-.ana-scene-ligne { display: grid; grid-template-columns: 16px minmax(0, 1fr) 90px 74px; align-items: center; gap: 16px; padding: 14px 18px; border-bottom: 1px solid #f1eff5; }
-.ana-scene-ligne > span:nth-child(2) { display: flex; flex-direction: column; gap: 7px; }
-.ana-scene-case { width: 16px; height: 16px; box-sizing: border-box; border-radius: 5px; border: 1.5px solid #cfcbe0; }
-.ana-scene-trait { display: block; height: 10px; border-radius: 6px; background: #e9e7f1; }
-.ana-scene-trait.fort { background: #d9d6e6; }
-.ana-scene-statut { display: block; height: 20px; border-radius: 999px; background: var(--t-pastel, #f4ecff); border: 1px solid var(--t-bord, #e6d6fb); }
+.ana-scene-gabarit { position: absolute; inset: 0; display: grid; grid-template-columns: 17% minmax(0, 1fr); overflow: hidden; }
 .ana-scene-capture, .ana-scene-capture.ana-slot { position: absolute; inset: 0; display: block; padding: 0; border: 0; background: none; font-size: 0; color: transparent; }
 .ana-scene-capture:has(img) { background: #fff; }
 .ana-scene-capture img { object-fit: cover !important; object-position: left top; }
@@ -136,13 +129,6 @@
   .ana-scene-barre i { width: 6px; height: 6px; }
   .ana-scene-barre i + i + i { margin-right: 4px; }
   .ana-scene-gabarit { grid-template-columns: minmax(0, 1fr); }
-  .ana-scene-menu { display: none; }
-  .ana-scene-ligne { grid-template-columns: 10px minmax(0, 1fr) 44px; gap: 8px; padding: 7px 9px; }
-  .ana-scene-ligne > span:nth-child(2) { gap: 4px; }
-  .ana-scene-ligne > span:nth-child(3) { display: none; }
-  .ana-scene-case { width: 10px; height: 10px; border-radius: 3px; }
-  .ana-scene-trait { height: 5px; }
-  .ana-scene-statut { height: 11px; }
 }
 
 /* ————————————————————————————————————————————————————————————————————————————
@@ -233,3 +219,89 @@ main > nav[aria-label="Fil d'ariane"] { flex-wrap: wrap; row-gap: 2px; }
   .ana-sch-rang { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
   .ana-sch-rang > :first-child > span[style*="width:2px"] { display: none; }
 }
+
+/* ——— Animations (idées reprises d'affectUI, Kobra, libraries.dev et transitions.dev, réécrites sans React) ———
+   Toutes sont coupées quand le visiteur demande de réduire les animations. */
+@property --ana-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+/* Maquette de la file de validation (accueil). Les tailles suivent la largeur de la fenêtre (unités cqw). */
+.ana-vq { font: 400 clamp(9px, 1.12cqw, 14px)/1.25 'Inter', system-ui, sans-serif; color: #16151c; text-align: left; }
+.ana-vq-menu { display: flex; flex-direction: column; gap: .7em; padding: 1.3em 1.2em; border-right: 1px solid #f1eff5; background: #fcfbfe; min-width: 0; }
+.ana-vq-menu p { margin: .5em 0 0; font-size: .74em; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #8a8799; }
+.ana-vq-menu p:first-child { margin-top: 0; }
+.ana-vq-fam { display: flex; align-items: center; gap: .6em; font-size: .9em; font-weight: 600; color: #2b2938; white-space: nowrap; min-width: 0; }
+.ana-vq-fam i { flex: none; width: .55em; height: .55em; border-radius: 50%; background: var(--t); box-shadow: 0 0 0 .25em var(--t-fond); }
+.ana-vq-fam em { margin-left: auto; font-style: normal; font-size: .85em; color: var(--t-texte); background: var(--t-pastel); border-radius: 999px; padding: .1em .55em; }
+.ana-vq-ctrl { display: flex; align-items: center; gap: .55em; font-size: .86em; color: #4f4d61; white-space: nowrap; }
+.ana-vq-ctrl::before { content: "✓"; flex: none; display: grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 50%; background: #e6f6ec; color: #14713f; font-size: .8em; font-weight: 800; }
+.ana-vq-file { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.ana-vq-outils { flex: none; display: flex; align-items: stretch; gap: 1.6em; height: 3.2em; padding: 0 1.4em; border-bottom: 1px solid #f1eff5; font-size: .9em; font-weight: 600; color: #8a8799; white-space: nowrap; }
+.ana-vq-outils > span { display: flex; align-items: center; gap: .5em; }
+.ana-vq-outils .is-actif { color: #16151c; box-shadow: inset 0 -2px 0 var(--ana-violet); }
+.ana-vq-compte { font-style: normal; min-width: 1.1em; text-align: center; font-size: .85em; color: var(--ana-violet-texte); background: var(--ana-violet-pastel); border-radius: 999px; padding: .05em .5em; }
+.ana-vq-filtre { margin-left: auto; align-self: center; border: 1px solid #e6e3ef; border-radius: .5em; padding: .35em .8em; font-weight: 500; color: #5b586b; }
+.ana-vq-lignes { flex: 1; min-height: 0; overflow: hidden; }
+.ana-vq-ligne { display: grid; grid-template-columns: 1.15em minmax(0, 1fr) 7.5em 8.8em; align-items: center; gap: 1.2em; height: 4.2em; padding: 0 1.4em; box-sizing: border-box; overflow: hidden; border-bottom: 1px solid #f1eff5; background: #fff; }
+.ana-vq-case { position: relative; width: 1.15em; height: 1.15em; box-sizing: border-box; border-radius: .35em; border: 1.5px solid #cfcbe0; }
+.ana-vq-case::after { content: ""; position: absolute; left: .33em; top: .12em; width: .3em; height: .58em; border: solid #fff; border-width: 0 .14em .14em 0; transform: rotate(45deg) scale(.4); opacity: 0; }
+.ana-vq-txt { display: flex; flex-direction: column; gap: .3em; min-width: 0; }
+.ana-vq-txt b, .ana-vq-txt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ana-vq-txt b { font-weight: 600; }
+.ana-vq-txt small { font-size: .82em; color: #8a8799; }
+.ana-vq-montant { text-align: right; font-weight: 600; font-size: .95em; color: #2b2938; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ana-vq-niv { justify-self: end; padding: .35em .8em; border-radius: 999px; font-size: .78em; font-weight: 700; white-space: nowrap; color: var(--ana-violet-texte); background: var(--ana-violet-pastel); border: 1px solid var(--ana-violet-bord); }
+[data-niveau="previent"] .ana-vq-niv { color: var(--ana-indigo-texte); background: var(--ana-indigo-pastel); border-color: var(--ana-indigo-bord); }
+[data-niveau="seul"] .ana-vq-niv { color: var(--ana-magenta-texte); background: var(--ana-magenta-pastel); border-color: var(--ana-magenta-bord); }
+[data-niveau="alerte"] .ana-vq-niv { color: var(--ana-corail-texte); background: var(--ana-corail-pastel); border-color: var(--ana-corail-bord); }
+.ana-vq-ligne.is-valide { background: #f3fbf6; }
+.ana-vq-ligne.is-valide .ana-vq-case { background: #12b886; border-color: #12b886; }
+.ana-vq-ligne.is-valide .ana-vq-case::after { opacity: 1; transform: rotate(45deg) scale(1); }
+.ana-vq-ligne.is-valide .ana-vq-niv { color: #14713f; background: #e6f6ec; border-color: #bfe8cf; }
+/* Ligne en cours d'analyse : points « l'agent réfléchit », reflet sur la ligne vide, contour qui tourne autour de l'étiquette. */
+.ana-vq-points { display: inline-flex; gap: .2em; margin-left: .35em; vertical-align: middle; }
+.ana-vq-points i { width: .3em; height: .3em; border-radius: 50%; background: var(--ana-violet); }
+.ana-vq-reflet { display: block; width: 55%; height: .75em; border-radius: .4em; background: linear-gradient(90deg, #eeecf5 25%, #f9f8fc 50%, #eeecf5 75%) 0 0 / 200% 100%; }
+.ana-vq-ligne.is-analyse .ana-vq-niv { color: var(--ana-violet-texte); border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, conic-gradient(from var(--ana-angle), #e6d6fb 0 55%, var(--ana-violet) 75%, var(--ana-magenta) 88%, #e6d6fb 100%) border-box; }
+@media (max-width: 760px) {
+  .ana-vq { font-size: 3.2cqw; }
+  .ana-vq-menu, .ana-vq-montant, .ana-vq-outils > span:nth-child(3), .ana-vq-outils > .ana-vq-filtre { display: none; }
+  .ana-vq-ligne { grid-template-columns: 1.15em minmax(0, 1fr) auto; gap: .9em; padding: 0 1em; }
+  .ana-vq-outils { padding: 0 1em; }
+}
+
+/* Contour lumineux qui fait le tour d'un bloc (bande « Contrôles à chaque traitement », page Cabinets). */
+.ana-bord-anime { position: relative; isolation: isolate; }
+.ana-bord-anime::before { content: ""; position: absolute; inset: 0; z-index: -1; padding: 1.5px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--ana-angle), rgba(255,255,255,.08) 0 60%, #8b5cf6 76%, #f23fd6 86%, rgba(255,255,255,.08) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+
+/* Apparition des blocs au défilement : active seulement par ana-motion.js (classe ana-motion sur <html>). */
+html.ana-motion .ana-reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+html.ana-motion .ana-reveal.is-vu { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ana-vq-fam i { animation: ana-pouls 2.4s ease-in-out infinite; }
+  .ana-vq-fam:nth-of-type(2) i { animation-delay: .6s; }
+  .ana-vq-fam:nth-of-type(3) i { animation-delay: 1.2s; }
+  .ana-vq-fam:nth-of-type(4) i { animation-delay: 1.8s; }
+  .ana-vq-ligne { transition: height .45s cubic-bezier(.2,.7,.2,1), opacity .35s ease, background-color .3s ease; }
+  .ana-vq-case, .ana-vq-niv { transition: background-color .25s ease, border-color .25s ease, color .25s ease; }
+  .ana-vq-case::after { transition: opacity .2s ease, transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .ana-vq-points i { animation: ana-point 1s ease-in-out infinite; }
+  .ana-vq-points i:nth-child(2) { animation-delay: .15s; }
+  .ana-vq-points i:nth-child(3) { animation-delay: .3s; }
+  .ana-vq-reflet { animation: ana-reflet 1.2s linear infinite; }
+  .ana-vq-ligne.is-analyse .ana-vq-niv, .ana-bord-anime::before { animation: ana-tour 3.5s linear infinite; }
+  .ana-vq-ligne.is-analyse .ana-vq-niv { animation-duration: 1.6s; }
+  .ana-vq-ligne.is-revele .ana-vq-txt, .ana-vq-ligne.is-revele .ana-vq-montant, .ana-vq-ligne.is-revele .ana-vq-niv { animation: ana-apparait .5s ease both; }
+  .ana-vq-ligne.is-revele .ana-vq-montant { animation-delay: .08s; }
+  .ana-vq-ligne.is-revele .ana-vq-niv { animation-delay: .16s; }
+  .ana-vq-compte.is-bond { animation: ana-bond .4s ease; }
+}
+.ana-vq-ligne.is-entree, .ana-vq-ligne.is-sortie { height: 0; opacity: 0; border-bottom-width: 0; }
+@keyframes ana-pouls { 0%, 100% { box-shadow: 0 0 0 .25em var(--t-fond); } 50% { box-shadow: 0 0 0 .5em transparent; } }
+@keyframes ana-point { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-.15em); } }
+@keyframes ana-reflet { to { background-position: -200% 0; } }
+@keyframes ana-tour { to { --ana-angle: 360deg; } }
+@keyframes ana-apparait { from { opacity: 0; transform: translateY(.4em); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes ana-bond { 50% { transform: scale(1.25); } }
